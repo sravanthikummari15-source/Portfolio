@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kummari Lakshmi Sravanthi | Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Kummari Lakshmi Sravanthi, a B.Tech computer science student aiming to become a web developer. One page with about, education timeline, skills, projects, certifications, interests and contact. Soft plum and lavender design with light and dark modes. Similar to a student resume site or developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+  --bg:#faf6fb; --surface:#ffffff; --tint:#f0e6f5; --ink:#241530; --muted:#5f5069;
+  --accent:#7a2a8c; --accent-ink:#ffffff; --pop:#d63a7a; --line:#e2d4ea;
+  --head:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  --body:"DM Sans","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#170f1e; --surface:#21162b; --tint:#2c1d39; --ink:#f3eaf8; --muted:#b9a8c6;
+    --accent:#d9a3ea; --accent-ink:#1c1024; --pop:#ff7fb0; --line:#3a2a49;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#170f1e; --surface:#21162b; --tint:#2c1d39; --ink:#f3eaf8; --muted:#b9a8c6;
+  --accent:#d9a3ea; --accent-ink:#1c1024; --pop:#ff7fb0; --line:#3a2a49;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px;border-radius:4px}
+.wrap{width:min(100% - 2.5rem,62rem);margin-inline:auto}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px}
+.brand{font:700 1.05rem var(--head);text-decoration:none}
+nav{display:flex;gap:1.1rem;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;color:var(--muted);font-size:.95rem;padding:.25rem 0}
+nav a:hover{color:var(--accent)}
+.hero{padding:clamp(3rem,9vw,6.5rem) 0 clamp(2.5rem,6vw,4rem)}
+.hero h1{font:800 clamp(2.6rem,9vw,5.6rem)/.98 var(--head);letter-spacing:-.03em;margin:0 0 1.4rem;max-width:12ch}
+.hero .role{font:500 clamp(1.15rem,3vw,1.55rem)/1.4 var(--head);color:var(--accent);margin:0 0 1rem}
+.hero p.lead{max-width:38rem;color:var(--muted);margin:0 0 2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:999px;font:500 1rem var(--body);text-decoration:none;border:2px solid var(--accent)}
+.btn.main{background:var(--accent);color:var(--accent-ink)}
+.btn.alt{color:var(--accent)}
+.btn:hover{background:var(--pop);border-color:var(--pop);color:#fff}
+section{padding:clamp(2.5rem,6vw,4rem) 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.7rem,4vw,2.3rem)/1.15 var(--head);letter-spacing:-.02em;margin:0 0 1.6rem}
+h3{font:700 1.15rem/1.3 var(--head);margin:0 0 .25rem}
+p{margin:0 0 1rem;max-width:42rem}
+.muted{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin-top:1.5rem}
+.fact{background:var(--tint);border-radius:14px;padding:1rem 1.2rem}
+.fact b{display:block;font:700 1.05rem var(--head)}
+.fact span{color:var(--muted);font-size:.95rem}
+.timeline{list-style:none;margin:0;padding:0 0 0 1.6rem;border-left:3px solid var(--accent)}
+.timeline li{position:relative;padding:0 0 1.8rem 1rem}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:calc(-1.6rem - 9px);top:.45rem;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--pop)}
+.timeline .when{color:var(--pop);font-weight:500;font-size:.95rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.4rem}
+.chips{list-style:none;margin:.7rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--tint);border-radius:999px;padding:.3rem .85rem;font-size:.95rem}
+.chips li.next{background:transparent;border:1.5px dashed var(--accent)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.2rem}
+.project{border:2px dashed var(--line);border-radius:14px;padding:1.3rem 1.4rem}
+.project h3{color:var(--accent)}
+.project.feat{grid-column:1/-1;border-style:solid}
+.mods{padding-left:1.2rem;margin:.6rem 0}
+.mods li{margin:.35rem 0}
+.tools{margin:.8rem 0 0}
+.list{margin:0;padding-left:1.2rem}
+.list li{margin-bottom:.6rem}
+.contact a.big{font:700 clamp(1.3rem,4vw,2rem) var(--head);word-break:break-word;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--pop)}
+.contact ul{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.4rem}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">K. L. Sravanthi</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>Kummari Lakshmi Sravanthi</h1>
+    <p class="role">B.Tech CSE student and aspiring web developer</p>
+    <p class="lead">I am a second-year computer science student who enjoys solving problems with code. I am building my skills in programming so I can design and develop websites people enjoy using.</p>
+    <div class="btns">
+      <a class="btn main" href="#projects">See my work</a>
+      <a class="btn alt" href="#contact">Contact me</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About me</h2>
+      <p>I am from Alluru, Andhra Pradesh, and I am studying Computer Science and Engineering at Gouthami Institute of Technology and Management for Women. I learned C first and am now growing in Java, with web development as my career goal.</p>
+      <p>I learn quickly, adapt to new tools, and like breaking a problem into small steps until it works. Outside of studies, I listen to music and dance.</p>
+      <div class="facts">
+        <div class="fact"><b>Studying</b><span>B.Tech CSE, 2nd year</span></div>
+        <div class="fact"><b>Goal</b><span>Web developer</span></div>
+        <div class="fact"><b>Languages</b><span>C, Java (basics)</span></div>
+        <div class="fact"><b>Based in</b><span>Andhra Pradesh, India</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <ol class="timeline">
+        <li>
+          <span class="when">Present</span>
+          <h3>B.Tech in Computer Science and Engineering</h3>
+          <div class="muted">Gouthami Institute of Technology and Management for Women, Proddatur. Currently in 2nd year.</div>
+        </li>
+        <li>
+          <span class="when">Intermediate</span>
+          <h3>Nalanda Junior College</h3>
+          <div class="muted">Nandyal, Andhra Pradesh.</div>
+        </li>
+        <li>
+          <span class="when">Secondary School (SSC)</span>
+          <h3>A.P. Model School</h3>
+          <div class="muted">Uyyalawada, Andhra Pradesh.</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="panel">
+          <h3>Programming</h3>
+          <ul class="chips"><li>C</li><li>Java (basics)</li></ul>
+        </div>
+        <div class="panel">
+          <h3>Soft skills</h3>
+          <ul class="chips"><li>Communication</li><li>Problem solving</li><li>Adaptability</li><li>Quick learner</li></ul>
+        </div>
+        <div class="panel">
+          <h3>Learning next</h3>
+          <ul class="chips"><li class="next">HTML</li><li class="next">CSS</li><li class="next">JavaScript</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="projects">
+        <div class="project feat">
+          <h3>Hospital Management System</h3>
+          <p>A system that replaces paper registers in a hospital. It keeps patients, doctors, appointments and bills in one place so staff can find information quickly.</p>
+          <ul class="mods">
+            <li><b>Patients:</b> register patients, search and update records, view visit history.</li>
+            <li><b>Doctors:</b> add doctors with department and speciality, see availability and daily patient lists.</li>
+            <li><b>Appointments:</b> book, reschedule and cancel, with no double booking of a slot.</li>
+            <li><b>Billing:</b> create bills for consultation, tests and medicines, and mark them paid or pending.</li>
+          </ul>
+          <p class="tools"><b>Tools:</b> Java, HTML, CSS, database</p>
+        </div>
+        <div class="project"><h3>Personal website</h3><p class="muted">This portfolio, built to showcase my education, skills and projects.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <h2>Certifications</h2>
+      <ul class="list">
+        <li><b>IBM Certification</b><br><span class="muted">Completed through IBM.</span></li>
+        <li><b>Employability Skills</b><br><span class="muted">Completed through Wadhwani Foundation.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="interests">
+    <div class="wrap">
+      <h2>Interests</h2>
+      <ul class="chips"><li>Listening to music</li><li>Dancing</li></ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let’s connect</h2>
+      <p>I am looking for internships and learning opportunities in web development. Send me a message.</p>
+      <a class="big" href="mailto:">[your-email@example.com]</a>
+      <ul>
+        <li><span class="muted">Phone:</span> [your phone number]</li>
+        <li><span class="muted">LinkedIn:</span> [your LinkedIn link]</li>
+        <li><span class="muted">Location:</span> Alluru, Andhra Pradesh, India</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kummari Lakshmi Sravanthi</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+</body>
+</html>
